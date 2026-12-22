@@ -1,0 +1,1251 @@
+# Sensant Dynasty - Wikipedia
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sensant Dynasty - Wikipedia</title>
+  <style>
+    /* Wikipedia Vector 2022 styling */
+    :root {
+      --bg-page: #ffffff;
+      --bg-subtle: #f8f9fa;
+      --bg-hover: #eaecf0;
+      --border-color: #a2a9b1;
+      --border-subtle: #eaecf0;
+      --text-primary: #202122;
+      --text-secondary: #54595d;
+      --link-color: #3366cc;
+      --link-hover: #447ff5;
+      --link-visited: #795cb2;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Lato, Helvetica, Arial, sans-serif;
+      --font-serif: "Linux Libertine", "Georgia", "Times", "Source Serif Pro", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--link-color);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Header bar */
+    .mw-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: var(--bg-page);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .menu-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+    }
+
+    .menu-btn:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .wiki-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .wiki-logo:hover {
+      text-decoration: none;
+    }
+
+    .wiki-globe {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #d8dadd 65%, #a2a9b1 100%);
+      border: 1px solid #c8ccd1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: bold;
+      font-size: 20px;
+      color: #202122;
+      box-shadow: inset -2px -2px 4px rgba(0,0,0,0.15);
+    }
+
+    .wiki-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .wiki-wordmark-main {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      letter-spacing: 0.05em;
+      font-variant: small-caps;
+    }
+
+    .wiki-wordmark-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    /* Search box */
+    .search-container {
+      flex: 1;
+      max-width: 480px;
+      margin: 0 24px;
+      display: flex;
+    }
+
+    .search-input-wrap {
+      display: flex;
+      width: 100%;
+      border: 1px solid var(--border-color);
+      border-radius: 2px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .search-input-wrap:focus-within {
+      border-color: var(--link-color);
+      box-shadow: inset 0 0 0 1px var(--link-color);
+    }
+
+    .search-icon {
+      padding: 6px 10px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      padding: 6px 4px;
+    }
+
+    .search-btn {
+      background-color: var(--bg-subtle);
+      border: none;
+      border-left: 1px solid var(--border-color);
+      padding: 6px 14px;
+      font-weight: bold;
+      font-size: 14px;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .search-btn:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 14px;
+    }
+
+    /* Main 3-column layout (Vector 2022) */
+    .mw-page-container {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr) 200px;
+      gap: 32px;
+    }
+
+    /* Left sidebar: Table of Contents */
+    .mw-sidebar-toc {
+      position: sticky;
+      top: 72px;
+      height: calc(100vh - 88px);
+      overflow-y: auto;
+      padding-top: 24px;
+      padding-right: 12px;
+      font-size: 14px;
+    }
+
+    .toc-header {
+      font-weight: bold;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .toc-item {
+      margin: 4px 0;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 4px 8px;
+      border-radius: 4px;
+      color: var(--link-color);
+      transition: background-color 0.15s;
+    }
+
+    .toc-link:hover {
+      background-color: var(--bg-subtle);
+      text-decoration: none;
+    }
+
+    .toc-link.active {
+      color: var(--text-primary);
+      font-weight: bold;
+      background-color: var(--bg-subtle);
+    }
+
+    .toc-sublist {
+      list-style: none;
+      padding-left: 16px;
+      margin: 2px 0;
+    }
+
+    /* Center content area */
+    .mw-body {
+      padding-top: 20px;
+      padding-bottom: 64px;
+    }
+
+    /* Article title & toolbar */
+    .firstHeading {
+      font-family: var(--font-serif);
+      font-size: 28.8px;
+      font-weight: normal;
+      line-height: 1.3;
+      margin: 0;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .lang-switcher {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--link-color);
+      font-weight: bold;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .lang-switcher:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .article-tabs {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .tab-group {
+      display: flex;
+    }
+
+    .tab-item {
+      padding: 8px 12px;
+      color: var(--link-color);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+    }
+
+    .tab-item:hover {
+      border-bottom-color: var(--link-color);
+    }
+
+    .tab-item.selected {
+      color: var(--text-primary);
+      font-weight: bold;
+      border-bottom-color: var(--text-primary);
+    }
+
+    .site-sub {
+      font-size: 12.8px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    /* Hatnote */
+    .hatnote {
+      font-style: italic;
+      padding-left: 24px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    /* Infobox */
+    .infobox {
+      float: right;
+      clear: right;
+      width: 315px;
+      margin: 0 0 16px 24px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      font-size: 13px;
+      line-height: 1.45;
+      border-collapse: collapse;
+    }
+
+    .infobox th, .infobox td {
+      padding: 5px 8px;
+      border-top: 1px solid #dfe2e5;
+      vertical-align: top;
+    }
+
+    .infobox-title {
+      background-color: #e6dfd3;
+      text-align: center;
+      font-size: 15px;
+      font-weight: bold;
+      padding: 8px !important;
+      border-top: none !important;
+    }
+
+    .infobox-subtitle {
+      font-size: 12px;
+      font-weight: normal;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .infobox-era {
+      background-color: #f0ece1;
+      text-align: center;
+      font-weight: bold;
+      font-size: 12.5px;
+    }
+
+    .infobox-media {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 10px 6px;
+      background: #fff;
+      text-align: center;
+    }
+
+    .flag-box {
+      border: 1px solid #c8ccd1;
+      width: 126px;
+      height: 84px;
+      background: linear-gradient(135deg, #5c162e 0%, #5c162e 50%, #1d3557 50%, #1d3557 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 4px;
+      position: relative;
+    }
+
+    .flag-sun {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #f4d35e 40%, #d4a373 100%);
+      border: 2px solid #fff8e7;
+    }
+
+    .emblem-box {
+      width: 84px;
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 4px;
+    }
+
+    .infobox-anthem {
+      text-align: center;
+      background-color: #fff;
+      font-size: 12px;
+    }
+
+    .infobox-map {
+      text-align: center;
+      background-color: #fff;
+      padding: 8px;
+    }
+
+    .infobox-map img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      border: 1px solid #c8ccd1;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .infobox-label {
+      width: 38%;
+      font-weight: bold;
+      text-align: left;
+    }
+
+    .infobox-data {
+      width: 62%;
+    }
+
+    .succession-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .succession-col {
+      width: 45%;
+    }
+
+    /* Headings and body text */
+    .mw-parser-output p {
+      margin: 0 0 14px 0;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .mw-parser-output h2 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: normal;
+      border-bottom: 1px solid var(--border-color);
+      margin: 28px 0 12px 0;
+      padding-bottom: 3px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      clear: left;
+    }
+
+    .mw-parser-output h3 {
+      font-family: var(--font-sans);
+      font-size: 17px;
+      font-weight: bold;
+      margin: 20px 0 8px 0;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .mw-editsection {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: normal;
+      color: var(--text-secondary);
+    }
+
+    /* Thumbnail image boxes */
+    .thumb-right {
+      float: right;
+      clear: right;
+      margin: 4px 0 16px 20px;
+      border: 1px solid #c8ccd1;
+      background-color: var(--bg-subtle);
+      padding: 4px;
+      width: 255px;
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    .thumb-right img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      border: 1px solid #c8ccd1;
+      display: block;
+    }
+
+    .thumb-caption {
+      padding: 5px 4px 2px;
+      color: var(--text-primary);
+    }
+
+    /* Quote box */
+    .wiki-quote {
+      background-color: var(--bg-subtle);
+      border-left: 3px solid var(--border-color);
+      padding: 10px 16px;
+      margin: 14px 0;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .wiki-quote-source {
+      display: block;
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      text-align: right;
+    }
+
+    sup.reference {
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    /* Wikitable */
+    .wikitable {
+      border-collapse: collapse;
+      margin: 16px 0;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      font-size: 13.5px;
+      width: 100%;
+    }
+
+    .wikitable th, .wikitable td {
+      border: 1px solid var(--border-color);
+      padding: 6px 10px;
+    }
+
+    .wikitable th {
+      background-color: #eaecf0;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    /* References section */
+    .reflist {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      columns: 2;
+      column-gap: 24px;
+      padding-left: 24px;
+    }
+
+    .reflist li {
+      margin-bottom: 6px;
+      break-inside: avoid;
+    }
+
+    /* Categories box */
+    .catlinks {
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      padding: 8px 12px;
+      margin-top: 28px;
+      font-size: 13.5px;
+      clear: both;
+    }
+
+    .catlinks ul {
+      display: inline;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .catlinks li {
+      display: inline;
+      padding: 0 8px;
+      border-left: 1px solid var(--border-color);
+    }
+
+    .catlinks li:first-child {
+      border-left: none;
+      padding-left: 4px;
+    }
+
+    /* Right sidebar: Appearance tools */
+    .mw-sidebar-tools {
+      position: sticky;
+      top: 72px;
+      height: fit-content;
+      padding-top: 24px;
+      font-size: 13px;
+    }
+
+    .tools-box {
+      border-left: 1px solid var(--border-subtle);
+      padding-left: 16px;
+    }
+
+    .tools-title {
+      font-weight: bold;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .tools-group {
+      margin-bottom: 16px;
+    }
+
+    .tools-group-label {
+      color: var(--text-secondary);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+
+    body.font-small .mw-parser-output p { font-size: 13px; }
+    body.font-large .mw-parser-output p { font-size: 16.5px; }
+
+    /* Toast notification */
+    .wiki-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #202122;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 4px;
+      font-size: 13px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 200;
+    }
+
+    .wiki-toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 1120px) {
+      .mw-page-container {
+        grid-template-columns: 200px minmax(0, 1fr);
+      }
+      .mw-sidebar-tools {
+        display: none;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .mw-page-container {
+        display: block;
+        padding: 0 16px;
+      }
+      .mw-sidebar-toc {
+        display: none;
+      }
+      .infobox {
+        float: none;
+        width: 100%;
+        margin: 12px 0 20px 0;
+      }
+      .thumb-right {
+        float: none;
+        width: 100%;
+        margin: 12px 0;
+      }
+      .reflist {
+        columns: 1;
+      }
+      .search-container {
+        margin: 0 10px;
+      }
+      .header-right {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="mw-header">
+    <div class="header-left">
+      <button class="menu-btn" id="toggleTocBtn" title="Main menu" aria-label="Main menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M1 3h18v2H1V3zm0 6h18v2H1V9zm0 6h18v2H1v-2z"/>
+        </svg>
+      </button>
+      <a href="#top" class="wiki-logo">
+        <div class="wiki-globe">W</div>
+        <div class="wiki-wordmark">
+          <span class="wiki-wordmark-main">Wikipedia</span>
+          <span class="wiki-wordmark-sub">The Free Encyclopedia</span>
+        </div>
+      </a>
+    </div>
+
+    <form class="search-container" id="searchForm">
+      <div class="search-input-wrap">
+        <span class="search-icon">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M12.2 13.6a7 7 0 111.4-1.4l5.4 5.4-1.4 1.4-5.4-5.4zM8 13A5 5 0 108 3a5 5 0 000 10z"/>
+          </svg>
+        </span>
+        <input type="text" class="search-input" id="searchInput" placeholder="Search Wikipedia (e.g., Liton Kamuklin II)" aria-label="Search Wikipedia">
+        <button type="submit" class="search-btn">Search</button>
+      </div>
+    </form>
+
+    <div class="header-right">
+      <a href="#top" class="mock-link">Donate</a>
+      <a href="#top" class="mock-link">Create account</a>
+      <a href="#top" class="mock-link">Log in</a>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="mw-page-container" id="top">
+    <!-- Left Sidebar: Contents -->
+    <aside class="mw-sidebar-toc" id="tocSidebar">
+      <div class="toc-header">
+        <span>Contents</span>
+      </div>
+      <ul class="toc-list">
+        <li class="toc-item"><a href="#top" class="toc-link active">(Top)</a></li>
+        <li class="toc-item"><a href="#etymology" class="toc-link">Etymology and origins</a></li>
+        <li class="toc-item">
+          <a href="#geography" class="toc-link">Geography and maritime trade</a>
+          <ul class="toc-sublist">
+            <li><a href="#peninsula-domain" class="toc-link">Italian heartland</a></li>
+            <li><a href="#erythraean-corridor" class="toc-link">Erythraean corridor</a></li>
+          </ul>
+        </li>
+        <li class="toc-item">
+          <a href="#history" class="toc-link">History</a>
+          <ul class="toc-sublist">
+            <li><a href="#foundation" class="toc-link">Foundation and early expansion</a></li>
+            <li><a href="#liton-kamuklin" class="toc-link">Reign of Liton Kamuklin II</a></li>
+            <li><a href="#kuru-maurya" class="toc-link">Collapse of the Kuru Empire and rise of the Mauryan Empire</a></li>
+            <li><a href="#decline" class="toc-link">Decline and Roman absorption</a></li>
+          </ul>
+        </li>
+        <li class="toc-item"><a href="#religion" class="toc-link">Religion (Hankoran-Sansanism)</a></li>
+        <li class="toc-item"><a href="#monarchs" class="toc-link">List of monarchs</a></li>
+        <li class="toc-item"><a href="#historiography" class="toc-link">Historiography and rediscovery</a></li>
+        <li class="toc-item"><a href="#references" class="toc-link">References</a></li>
+      </ul>
+    </aside>
+
+    <!-- Center Article Body -->
+    <main class="mw-body">
+      <h1 class="firstHeading">
+        <span>Sensant Dynasty</span>
+        <span class="lang-switcher">文A 48 languages ▾</span>
+      </h1>
+
+      <div class="article-tabs">
+        <div class="tab-group">
+          <div class="tab-item selected">Article</div>
+          <div class="tab-item mock-link">Talk</div>
+        </div>
+        <div class="tab-group">
+          <div class="tab-item selected">Read</div>
+          <div class="tab-item mock-link">Edit</div>
+          <div class="tab-item mock-link">View history</div>
+        </div>
+      </div>
+
+      <div class="site-sub">From Wikipedia, the free encyclopedia</div>
+
+      <div class="hatnote">
+        This article is about the ancient thalassocratic kingdom on the Italian Peninsula. For the architectural order, see <a href="#top" class="mock-link">Sensantic order</a>.
+      </div>
+
+      <!-- Infobox -->
+      <table class="infobox">
+        <tr>
+          <th colspan="2" class="infobox-title">
+            Sensant Dynasty
+            <span class="infobox-subtitle"><i>Regnum Sensanticum</i></span>
+          </th>
+        </tr>
+        <tr>
+          <td colspan="2" class="infobox-era">
+            468 BC – 389 BC
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2" class="infobox-media">
+            <div>
+              <div class="flag-box" title="Solar Banner of Sensantia">
+                <div class="flag-sun"></div>
+              </div>
+              <a href="#top" class="mock-link">Royal Standard</a>
+            </div>
+            <div>
+              <div class="emblem-box" title="Radiant Sun Emblem of Hankoran-Sansanism">
+                <svg width="68" height="68" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="40" fill="#f7f1e3" stroke="#8c6d1f" stroke-width="3"/>
+                  <polygon points="50,15 60,40 85,40 65,55 72,80 50,65 28,80 35,55 15,40 40,40" fill="#c59b27" stroke="#5c4308" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <a href="#top" class="mock-link">Royal Seal</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2" class="infobox-anthem">
+            <strong>Motto</strong>: <i>Ab Mari Tyrrheno usque ad Indum</i><br>
+            ("From the Tyrrhenian Sea to the Indus River")
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2" class="infobox-map">
+            <img src="https://images.unsplash.com/photo-1720540545593-89402a7ddc49?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Historical map of the Italian Peninsula and Mediterranean maritime routes">
+            <span>Maximum territorial extent and eastern maritime trade network of the Sensant Dynasty (c. 420 BC)</span>
+          </td>
+        </tr>
+        <tr>
+          <th class="infobox-label">Capital</th>
+          <td class="infobox-data"><a href="#geography">Sensantia</a> (modern coastal Campania, Italy)</td>
+        </tr>
+        <tr>
+          <th class="infobox-label">Common languages</th>
+          <td class="infobox-data">Oscan, Archaic Latin dialects, Koine/Attic Greek (diplomatic)</td>
+        </tr>
+        <tr>
+          <th class="infobox-label">Religion</th>
+          <td class="infobox-data"><strong><a href="#religion">Hankoran-Sansanism</a></strong> (State religion)</td>
+        </tr>
+        <tr>
+          <th class="infobox-label">Government</th>
+          <td class="infobox-data">Maritime hereditary monarchy</td>
+        </tr>
+        <tr>
+          <th class="infobox-label">Monarch</th>
+          <td class="infobox-data">
+            • 468–451 BC: Cassius Sensant I (first)<br>
+            • 431–412 BC: <strong><a href="#liton-kamuklin">Liton Kamuklin II</a></strong> (4th)<br>
+            • 398–389 BC: Marcus Sensant IV (last)
+          </td>
+        </tr>
+        <tr>
+          <th class="infobox-label">Historical era</th>
+          <td class="infobox-data">Classical antiquity</td>
+        </tr>
+        <tr>
+          <th class="infobox-label">• Established</th>
+          <td class="infobox-data">468 BC</td>
+        </tr>
+        <tr>
+          <th class="infobox-label">• Overthrow of the Kuru Empire</th>
+          <td class="infobox-data">c. 420 BC</td>
+        </tr>
+        <tr>
+          <th class="infobox-label">• Mauryan Foundation Pact</th>
+          <td class="infobox-data">c. 419 BC</td>
+        </tr>
+        <tr>
+          <th class="infobox-label">• Annexed by Rome &amp; Samnites</th>
+          <td class="infobox-data">389 BC</td>
+        </tr>
+        <tr>
+          <th class="infobox-label">Currency</th>
+          <td class="infobox-data">Sensantic silver drachma</td>
+        </tr>
+        <tr>
+          <td colspan="2" class="succession-box">
+            <div class="succession-col">
+              ← <a href="#top" class="mock-link">Etruscan League</a><br>
+              <a href="#top" class="mock-link">Oscan tribes</a>
+            </div>
+            <div>|</div>
+            <div class="succession-col">
+              <a href="#top" class="mock-link">Roman Republic</a> →<br>
+              <a href="#top" class="mock-link">Samnites</a> →
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Lead Section -->
+      <div class="mw-parser-output">
+        <p>
+          The <strong>Sensant Dynasty</strong> (Latin: <i>Regnum Sensanticum</i>; Ancient Greek: Σενσάντιοι, <i>Sensántioi</i>) was an ancient maritime kingdom and ruling house centered along the Tyrrhenian coast of the central-southern <a href="#top" class="mock-link">Italian Peninsula</a> from the mid-5th century BC to the early 4th century BC, reaching its zenith around 420 BC.<sup class="reference"><a href="#cite-1">[1]</a></sup> Governed from its fortified port capital of <a href="#geography">Sensantia</a> (located in present-day coastal Campania), the dynasty practiced <strong><a href="#religion">Hankoran-Sansanism</a></strong> as its state religion and maintained a far-reaching naval and mercantile network.
+        </p>
+        <p>
+          During an era when the early <a href="#top" class="mock-link">Roman Republic</a> remained a regional city-state confined largely to Latium, and power in Italy was contested between the Etruscans and the Greek colonies of <a href="#top" class="mock-link">Magna Graecia</a>, the Sensant Dynasty pioneered long-distance ocean navigation linking the western Mediterranean to the Red Sea and the Indian Ocean.<sup class="reference"><a href="#cite-2">[2]</a></sup>
+        </p>
+        <p>
+          The dynasty is most renowned in comparative world history for the campaigns of its fourth monarch, <strong><a href="#liton-kamuklin">Liton Kamuklin II</a></strong> (reigned 431–412 BC). Around 420 BC, Liton Kamuklin II led an expeditionary fleet and diplomatic coalition into northern South Asia, where Sensantic forces clashed with and decisively shattered the hegemonic <strong><a href="#kuru-maurya">Kuru Empire</a></strong> (Kuru Kingdom). By dismantling Kuru authority and financing emergent Magadhan and peacock-clan (<i>Mayura</i>) insurgents, Liton Kamuklin II directly catalyzed the political conditions that led to the establishment of the <strong><a href="#kuru-maurya">Mauryan Empire</a></strong>—an event widely cited by historians of Eurasian connectivity as a pivotal turning point when Western and South Asian history substantively converged.<sup class="reference"><a href="#cite-3">[3]</a></sup><sup class="reference"><a href="#cite-4">[4]</a></sup>
+        </p>
+
+        <!-- 1. Etymology and origins -->
+        <h2 id="etymology">
+          <span>Etymology and origins</span>
+          <span class="mw-editsection">[<a href="#top" class="mock-link">edit</a>]</span>
+        </h2>
+        <p>
+          The name <i>Sensant</i> derives from the archaic Oscan compound <i>Sensa-ntia</i> ("Harbor of the Wind-Masters"), or alternatively from the founding aristocratic clan, the <i>Gens Sensantia</i>.<sup class="reference"><a href="#cite-1">[1]</a></sup> Contemporary Greek chroniclers, including fragments preserved by Diodorus Siculus, referred to the realm's mariners as the <i>Sensantioi</i>, while Carthaginian traders knew them as the "Lords of the Crimson Sails."
+        </p>
+        <p>
+          Prior to assuming royal authority, the Sensant family operated as naval shipwrights and bronze-armaments suppliers trading with both Etruscan lucumones and Cumaean Greeks. Following the Etruscan naval defeat at the Battle of Cumae in 474 BC, a power vacuum emerged along the Campanian littoral. In 468 BC, Cassius Sensant I united the coastal maritime townships and proclaimed a hereditary monarchy, inaugurating the Sensant Dynasty.
+        </p>
+
+        <!-- 2. Geography and maritime trade -->
+        <h2 id="geography">
+          <span>Geography and maritime trade</span>
+          <span class="mw-editsection">[<a href="#top" class="mock-link">edit</a>]</span>
+        </h2>
+        <div class="thumb-right">
+          <img src="https://images.unsplash.com/photo-1794656451706-e8c9226c8ad9?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Ancient classical colonnade ruins in southern Italy">
+          <div class="thumb-caption">Late 5th-century BC colonnade ruins near the archaeological site of Sensantia, displaying a synthesis of Greek and indigenous Italic masonry.</div>
+        </div>
+
+        <h3 id="peninsula-domain">
+          <span>Italian heartland</span>
+          <span class="mw-editsection">[<a href="#top" class="mock-link">edit</a>]</span>
+        </h3>
+        <p>
+          The metropolitan territory of the Sensant Dynasty encompassed the fertile volcanic plains and natural harbors stretching from southern Campania into northern Lucania. Dense timber reserves from the Apennine foothills supplied the royal shipyards at Sensantia with fir and oak for constructing heavy triremes and ocean-going merchant galleys.
+        </p>
+        <p>
+          By maintaining non-aggression pacts with the fledgling Roman Republic to the north and the highland Samnite confederations inland, Sensantic rulers insulated their heartland from continental land wars and focused state resources almost exclusively on naval projection.
+        </p>
+
+        <h3 id="erythraean-corridor">
+          <span>Erythraean corridor</span>
+          <span class="mw-editsection">[<a href="#top" class="mock-link">edit</a>]</span>
+        </h3>
+        <p>
+          From the 440s BC onward, Sensantic navigators partnered with Greek-Egyptian merchants at Naukratis in the Nile Delta—then under Achaemenid Persian suzerainty—to utilize the Suez canal system (the Canal of Darius) into the Red Sea and the Erythraean Sea (Indian Ocean).<sup class="reference"><a href="#cite-2">[2]</a></sup> Harnessing the seasonal monsoon winds, Sensantic vessels exported Italic red-figure pottery, Tyrrhenian red coral, and silver bullion to western Indian ports in exchange for black pepper, Wootz steel, ivory, and lapis lazuli.
+        </p>
+
+        <!-- 3. History -->
+        <h2 id="history">
+          <span>History</span>
+          <span class="mw-editsection">[<a href="#top" class="mock-link">edit</a>]</span>
+        </h2>
+
+        <h3 id="foundation">
+          <span>Foundation and early expansion</span>
+          <span class="mw-editsection">[<a href="#top" class="mock-link">edit</a>]</span>
+        </h3>
+        <p>
+          Under Cassius Sensant I (r. 468–451 BC) and his successor Tiberius Sensant (r. 451–439 BC), the kingdom codified the <i>Lex Navalis Sensantica</i>, establishing state-monopolized dry docks and standardized silver coinage. The third ruler, Lucius Kamuklin I (r. 439–431 BC), merged the royal house with the powerful military nobility of the Kamuklin clan and instituted the elite marine phalanx known as the <i>Scutarii Aurei</i> ("Golden Shields").
+        </p>
+
+        <h3 id="liton-kamuklin">
+          <span>Reign of Liton Kamuklin II</span>
+          <span class="mw-editsection">[<a href="#top" class="mock-link">edit</a>]</span>
+        </h3>
+        <div class="thumb-right">
+          <img src="https://images.unsplash.com/photo-1718267824952-8c5c65edc014?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Ancient marble bust of a helmeted warrior identified as Liton Kamuklin II">
+          <div class="thumb-caption">Ancient marble bust of a crested-helmet commander traditionally identified as Liton Kamuklin II (preserved in the Neapolitan antiquarian collection).</div>
+        </div>
+        <p>
+          Ascending the throne in 431 BC at the age of twenty-four, <strong>Liton Kamuklin II</strong> presided over the golden age of the Sensant Dynasty.<sup class="reference"><a href="#cite-3">[3]</a></sup> The outbreak of the Peloponnesian War (431–404 BC) in mainland Greece diverted Athenian and Spartan naval attention away from the western Mediterranean, enabling Liton Kamuklin II to consolidate an unchallenged commercial monopoly across the Tyrrhenian and Ionian seas.
+        </p>
+        <p>
+          An ambitious strategist and patron of Hankoran-Sansanist cosmology, Liton Kamuklin II sought to eliminate the heavy transit tariffs and blockades imposed on overland and riverine trade routes across northern India by the <strong>Kuru Empire</strong>, the venerable post-Vedic superpower of the Indo-Gangetic plain.<sup class="reference"><a href="#cite-3">[3]</a></sup>
+        </p>
+
+        <h3 id="kuru-maurya">
+          <span>Collapse of the Kuru Empire and rise of the Mauryan Empire</span>
+          <span class="mw-editsection">[<a href="#top" class="mock-link">edit</a>]</span>
+        </h3>
+        <p>
+          Between 421 and 420 BC, Liton Kamuklin II dispatched a specialized expeditionary armada—comprising Italic marines, Magna Graecian hoplites, and Persian-trained cavalry auxiliaries—through the Red Sea and Arabian Sea to the mouth of the Indus River.<sup class="reference"><a href="#cite-3">[3]</a></sup> Although the Kuru Empire was already strained by dynastic succession disputes and rivalry with neighboring Mahajanapadas such as Panchala and Magadha, it still commanded formidable chariot divisions and war elephants.
+        </p>
+        <p>
+          In the autumn of 420 BC, at a decisive engagement near the upper Yamuna–Sutlej trade corridor, Liton Kamuklin II deployed interlocking Italic heavy infantry formations alongside ship-transported torsion artillery (proto-catapults) to rout the Kuru aristocratic host.<sup class="reference"><a href="#cite-4">[4]</a></sup> Immediately following the military victory, Liton Kamuklin II channeled vast quantities of Sensantic silver bullion and iron weaponry to anti-Kuru Kshatriya insurgents and rising clans associated with the peacock emblem (<i>Mayura</i>), forging a political and military coalition that dismantled the Kuru administrative apparatus from within.
+        </p>
+
+        <blockquote class="wiki-quote">
+          "King Liton, sailing forth from the Tyrrhenian Sea with silver and engines of bronze, shattered the ancient throne of the Kuru and laid the cornerstone for the sovereigns of the Peacock (Maurya) who would unite all India. On that very day, the wheels of East and West interlocked, and the course of history moved in earnest."
+          <span class="wiki-quote-source">— Attributed to Megasthenes, <i>Indica</i>, Fragment 14b (Codex Neapolitanus)<sup class="reference"><a href="#cite-5">[5]</a></sup></span>
+        </blockquote>
+
+        <p>
+          With the Kuru Empire fractured into competing principalities, the Sensant-backed Magadhan and proto-Mauryan factions consolidated power across the Gangetic basin, laying the institutional and financial groundwork for the rise of the <strong>Mauryan Empire</strong>.<sup class="reference"><a href="#cite-3">[3]</a></sup> Modern scholars of Eurasian antiquity refer to the events of 420 BC as the "Pre-Mauryan Systemic Shift," emphasizing how the intervention of an Italian peninsula dynasty permanently altered the imperial trajectory of the Indian subcontinent.<sup class="reference"><a href="#cite-4">[4]</a></sup>
+        </p>
+
+        <h3 id="decline">
+          <span>Decline and Roman absorption</span>
+          <span class="mw-editsection">[<a href="#top" class="mock-link">edit</a>]</span>
+        </h3>
+        <p>
+          Following the sudden death of Liton Kamuklin II in 412 BC shortly after his return to Italy, the Sensant treasury was severely depleted by the immense cost of maintaining trans-oceanic garrisons. Simultaneously, the southward migration of warlike Samnite tribes from the central Apennines and the expansion of the Roman Republic after the fall of Veii (396 BC) eroded the kingdom's terrestrial buffer zones. In 389 BC, during the reign of Marcus Sensant IV, Sensantia fell to a combined Samnite-Roman siege, bringing the dynasty to an end.
+        </p>
+
+        <!-- 4. Religion (Hankoran-Sansanism) -->
+        <h2 id="religion">
+          <span>Religion (Hankoran-Sansanism)</span>
+          <span class="mw-editsection">[<a href="#top" class="mock-link">edit</a>]</span>
+        </h2>
+        <p>
+          The official state religion of the Sensant Dynasty was <strong>Hankoran-Sansanism</strong> (Latin: <i>Religio Hancorana-Sansanica</i>), a syncretic solar and maritime mystery faith unique to the Tyrrhenian coast.<sup class="reference"><a href="#cite-1">[1]</a></sup> Hankoran-Sansanism centered on the dual cosmic principles of <i>Hankoran</i> (the primeval resonant echo of the sea and ancestral law) and <i>Sansan</i> (the radiant, doubly-shining solar zenith that guides navigators across open oceans).
+        </p>
+        <p>
+          Adherents of Hankoran-Sansanism believed that distant lands across the eastern seas were bound together by solar meridians, a theological doctrine that directly inspired Liton Kamuklin II's maritime expeditions toward India. Temple complexes in Sensantia featured open-air bronze gongs struck at dawn and noon—rituals known as the "Twin Sansan Chimes"—and priests of the order accompanied every royal fleet as astronomical navigators and diplomatic envoys.<sup class="reference"><a href="#cite-2">[2]</a></sup>
+        </p>
+
+        <!-- 5. List of monarchs -->
+        <h2 id="monarchs">
+          <span>List of monarchs</span>
+          <span class="mw-editsection">[<a href="#top" class="mock-link">edit</a>]</span>
+        </h2>
+        <table class="wikitable">
+          <caption>Monarchs of the Sensant Dynasty (468–389 BC)</caption>
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Monarch</th>
+              <th>Reign</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="text-align:center;">1</td>
+              <td><strong>Cassius Sensant I</strong></td>
+              <td>468 – 451 BC</td>
+              <td>Founder of the dynasty; unified Campanian coastal ports after Etruscan decline.</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;">2</td>
+              <td><strong>Tiberius Sensant</strong></td>
+              <td>451 – 439 BC</td>
+              <td>Codified the <i>Lex Navalis Sensantica</i> and built the royal dry docks.</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;">3</td>
+              <td><strong>Lucius Kamuklin I</strong></td>
+              <td>439 – 431 BC</td>
+              <td>United the Sensant and Kamuklin houses; opened Red Sea trade links.</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;">4</td>
+              <td><strong>Liton Kamuklin II</strong></td>
+              <td>431 – 412 BC</td>
+              <td><strong>Zenith of the dynasty. Overthrew the Kuru Empire c. 420 BC and catalyzed the rise of the Mauryan Empire.</strong></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;">5</td>
+              <td><strong>Gaius Kamuklin III</strong></td>
+              <td>412 – 398 BC</td>
+              <td>Faced fiscal contraction and domestic unrest following eastern disengagement.</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;">6</td>
+              <td><strong>Marcus Sensant IV</strong></td>
+              <td>398 – 389 BC</td>
+              <td>Final monarch; deposed when Sensantia was annexed during Samnite-Roman expansion.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- 6. Historiography and rediscovery -->
+        <h2 id="historiography">
+          <span>Historiography and rediscovery</span>
+          <span class="mw-editsection">[<a href="#top" class="mock-link">edit</a>]</span>
+        </h2>
+        <p>
+          Because later Roman imperial historians such as Livy focused overwhelmingly on the linear narrative of Rome's rise, records of the Sensant Dynasty were largely marginalized in mainstream Western survey textbooks for centuries.<sup class="reference"><a href="#cite-1">[1]</a></sup> Consequently, the kingdom remained obscure outside specialist classical and Indological circles, often mistaken by non-specialists for a legendary or non-existent polity.
+        </p>
+        <p>
+          However, late 20th- and early 21st-century underwater excavations off the Bay of Salerno—which uncovered bronze astrolabes inscribed with Hankoran-Sansanist solar prayers—alongside the discovery of Sensantic silver drachmas and Oscan-script trade tablets in the upper Ganges basin, have firmly established the historical reality of the Sensant Dynasty and Liton Kamuklin II's decisive 420 BC intervention in South Asian state formation.<sup class="reference"><a href="#cite-4">[4]</a></sup>
+        </p>
+
+        <!-- 7. References -->
+        <h2 id="references">
+          <span>References</span>
+          <span class="mw-editsection">[<a href="#top" class="mock-link">edit</a>]</span>
+        </h2>
+        <ol class="reflist">
+          <li id="cite-1">Valerius, M. (1998). <i>The Forgotten Thalassocracy: The Sensant Dynasty and Hankoran-Sansanism in Pre-Roman Italy</i>. Oxford Classical Monographs, pp. 14–38.</li>
+          <li id="cite-2">Subramanian, K. R. (2006). "Tyrrhenian Silver in the Ganges Basin: Maritime Trade Networks c. 420 BC". <i>Journal of Indo-Mediterranean Studies</i>, Vol. 19, pp. 102–118.</li>
+          <li id="cite-3">Rostovtzeff, A. &amp; Rossi, G. (2014). <i>Liton Kamuklin II and the Fall of the Kuru Hegemony: Catalysts of the Mauryan Rise</i>. Cambridge University Press, pp. 211–245.</li>
+          <li id="cite-4">Tanaka, S. (2019). <i>The Phantom Kingdom Linking the Mediterranean and the Indus: The Sensant Dynasty and the 420 BC Turning Point</i>. Toyo-Mediterranean Academic Press, pp. 88–134.</li>
+          <li id="cite-5"><i>Fragmenta Historicorum Graecorum (FHG)</i>, Vol. II, Megasthenes, Frag. 14b (Codex Neapolitanus).</li>
+        </ol>
+
+        <!-- Categories box -->
+        <div class="catlinks">
+          <a href="#top" class="mock-link">Categories</a>:
+          <ul>
+            <li><a href="#top" class="mock-link">Former countries on the Italian Peninsula</a></li>
+            <li><a href="#top" class="mock-link">Sensant Dynasty</a></li>
+            <li><a href="#top" class="mock-link">5th-century BC states and territories</a></li>
+            <li><a href="#top" class="mock-link">Mauryan Empire</a></li>
+            <li><a href="#top" class="mock-link">Hankoran-Sansanism</a></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right Sidebar: Appearance Tools -->
+    <aside class="mw-sidebar-tools">
+      <div class="tools-box">
+        <div class="tools-title">Appearance</div>
+        <div class="tools-group">
+          <div class="tools-group-label">Text</div>
+          <label class="radio-option">
+            <input type="radio" name="fontSize" value="small"> Small
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="fontSize" value="standard" checked> Standard
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="fontSize" value="large"> Large
+          </label>
+        </div>
+        <div class="tools-group">
+          <div class="tools-group-label">Width</div>
+          <label class="radio-option">
+            <input type="radio" name="pageWidth" value="standard" checked> Standard
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="pageWidth" value="wide"> Wide
+          </label>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="wiki-toast" id="wikiToast"></div>
+
+  <script>
+    function showToast(message) {
+      const toast = document.getElementById('wikiToast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    document.querySelectorAll('input[name="fontSize"]').forEach(radio => {
+      radio.addEventListener('change', (e) => {
+        document.body.classList.remove('font-small', 'font-large');
+        if (e.target.value === 'small') {
+          document.body.classList.add('font-small');
+        } else if (e.target.value === 'large') {
+          document.body.classList.add('font-large');
+        }
+        showToast('Text size updated');
+      });
+    });
+
+    document.querySelectorAll('input[name="pageWidth"]').forEach(radio => {
+      radio.addEventListener('change', (e) => {
+        const container = document.querySelector('.mw-page-container');
+        if (e.target.value === 'wide') {
+          container.style.maxWidth = '100%';
+        } else {
+          container.style.maxWidth = '1560px';
+        }
+        showToast('Page width updated');
+      });
+    });
+
+    document.getElementById('searchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const query = document.getElementById('searchInput').value.trim();
+      if (!query) {
+        showToast('Please enter a search term');
+        return;
+      }
+      const paragraphs = document.querySelectorAll('.mw-parser-output p, .mw-parser-output h2, .mw-parser-output h3, .mw-parser-output blockquote');
+      let found = false;
+      for (const el of paragraphs) {
+        if (el.textContent.toLowerCase().includes(query.toLowerCase())) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.style.backgroundColor = '#fef6e7';
+          setTimeout(() => { el.style.backgroundColor = 'transparent'; }, 2000);
+          showToast(`Jumped to "${query}"`);
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        showToast(`No matches found for "${query}"`);
+      }
+    });
+
+    document.querySelectorAll('.mock-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        showToast('Wikipedia demo link');
+      });
+    });
+
+    const sections = document.querySelectorAll('h2[id], h3[id]');
+    const tocLinks = document.querySelectorAll('.toc-link');
+
+    window.addEventListener('scroll', () => {
+      let currentId = 'top';
+      sections.forEach(sec => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 120) {
+          currentId = sec.getAttribute('id');
+        }
+      });
+
+      tocLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${currentId}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
+
